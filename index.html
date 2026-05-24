@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>♻️ ЭКО-БЕЗОПАСНОСТЬ | Окружающий мир 4 класс 🌱</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 10% 20%, #0f3b2c, #03261c);
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, sans-serif;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .race-container {
+            max-width: 800px;
+            width: 100%;
+            background: #eaf7f0;
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 45px rgba(0, 0, 0, 0.5), 0 0 0 6px #3c9e6f;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .race-header {
+            background: #1f6e4a;
+            background: linear-gradient(115deg, #1a5f40, #2d8b62);
+            padding: 1rem 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: #eefcf5;
+            border-bottom: 5px solid #7fcf9e;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .race-stats {
+            display: flex;
+            gap: 1rem;
+            background: #0f4a33;
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+        }
+
+        .progress, .score {
+            background: #d0f0e0;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            color: #1a5f40;
+            font-weight: bold;
+        }
+
+        .lap-timer {
+            background: #05261c;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            color: #b9f5d9;
+            font-weight: bold;
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.3), 0 0 0 2px #7fcf9e;
+        }
+
+        .quiz-body {
+            padding: 2rem 2rem 1.5rem;
+        }
+
+        .question {
+            background: #ffffff;
+            border-radius: 2rem;
+            padding: 1.2rem;
+            margin-bottom: 1.8rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1f6e4a;
+            text-align: center;
+            box-shadow: 0 5px 0 #c3e6d4;
+            border: 1px solid #aedcc8;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+
+        .option {
+            background: #ffffff;
+            border: 2px solid #aedcc8;
+            border-radius: 3rem;
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: 0.1s linear;
+        }
+
+        .option:hover {
+            background: #e3f9ef;
+            transform: scale(1.01);
+            border-color: #2d8b62;
+        }
+
+        .option input {
+            width: 20px;
+            height: 20px;
+            accent-color: #2d8b62;
+            cursor: pointer;
+        }
+
+        .option label {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #1b4f39;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .selected-opt {
+            background: #caf3e1;
+            border-color: #2d8b62;
+        }
+
+        .reset-btn {
+            display: block;
+            margin: 0.5rem auto 0;
+            font-family: inherit;
+            background: #1f6e4a;
+            border: none;
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.7rem 1.6rem;
+            border-radius: 3rem;
+            color: #f0fcf5;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 #0f4a33;
+        }
+
+        .reset-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #0f4a33;
+        }
+
+        .page-transition-out {
+            animation: flipOut 0.25s ease forwards;
+        }
+
+        .page-transition-in {
+            animation: flipIn 0.3s ease forwards;
+        }
+
+        @keyframes flipOut {
+            0% { opacity: 1; transform: rotateX(0deg); }
+            100% { opacity: 0; transform: rotateX(90deg); }
+        }
+
+        @keyframes flipIn {
+            0% { opacity: 0; transform: rotateX(-90deg); }
+            100% { opacity: 1; transform: rotateX(0deg); }
+        }
+
+        .feedback {
+            margin-top: 1.2rem;
+            padding: 0.9rem;
+            border-radius: 2rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1rem;
+            animation: fadeSlide 0.3s ease;
+        }
+
+        .correct-feedback {
+            background: #daf4e6;
+            color: #1a6e48;
+            border-left: 12px solid #3cac73;
+        }
+
+        .wrong-feedback {
+            background: #ffe0db;
+            color: #b13b1a;
+            border-left: 12px solid #e67e22;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .speed-particle {
+            position: fixed;
+            pointer-events: none;
+            background: radial-gradient(circle, #7fcf9e, #2d8b62);
+            border-radius: 50%;
+            animation: speedFlash 0.7s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes speedFlash {
+            0% { opacity: 0.9; transform: scale(0.2); }
+            100% { opacity: 0; transform: scale(1.6); }
+        }
+
+        .celebration {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e553f;
+            color: #cbf5e2;
+            font-size: 1.4rem;
+            font-weight: bold;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            animation: bouncePop 0.5s ease-out forwards;
+            z-index: 200;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            pointer-events: none;
+            border: 2px solid #7fcf9e;
+        }
+
+        @keyframes bouncePop {
+            0% { opacity: 0; transform: translateX(-50%) scale(0.5);}
+            60% { opacity: 1; transform: translateX(-50%) scale(1.1);}
+            100% { opacity: 1; transform: translateX(-50%) scale(1); top: 15%;}
+        }
+
+        .end-screen {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .final-message {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1f6e4a;
+            margin: 1rem 0;
+        }
+
+        .mistake-list {
+            background: #fff8e7;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: left;
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid #aedcc8;
+        }
+
+        .mistake-item {
+            padding: 0.5rem;
+            border-bottom: 1px solid #c3e6d4;
+            font-size: 0.9rem;
+        }
+
+        .screenshot-message {
+            background: #caf3e1;
+            border-radius: 2rem;
+            padding: 0.8rem;
+            margin: 1rem auto;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1f6e4a;
+            display: inline-block;
+        }
+
+        .restart-btn {
+            background: #2d8b62;
+            font-size: 1.1rem;
+            padding: 0.8rem 1.8rem;
+            margin-top: 1rem;
+            border: none;
+            border-radius: 3rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            transition: 0.2s;
+        }
+
+        .restart-btn:hover {
+            background: #1f6e4a;
+            transform: scale(0.98);
+        }
+
+        footer {
+            background: #eaf7f0;
+            text-align: center;
+            font-size: 0.75rem;
+            padding: 0.7rem;
+            color: #1f6e4a;
+        }
+
+        @media (max-width: 550px) {
+            .quiz-body {
+                padding: 1rem;
+            }
+            .question {
+                font-size: 1.2rem;
+            }
+            .option label {
+                font-size: 0.9rem;
+            }
+            .lap-timer {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="race-container" id="raceContainer">
+    <div class="race-header">
+        <div class="logo">♻️ ЭКО-БЕЗОПАСНОСТЬ | Окружающий мир 4 класс 🌍</div>
+        <div class="race-stats">
+            <div class="progress" id="progressArea">Вопрос 1/15</div>
+            <div class="score" id="scoreArea">⭐ 0</div>
+        </div>
+        <div class="lap-timer" id="lapTimer">⏱️ 0.0 с</div>
+    </div>
+    <div id="dynamicContent"></div>
+    <footer>🌱 По учебнику А.А. Плешакова, Е.А. Крючковой. Охраняй природу — сохраняй планету! ♻️</footer>
+</div>
+
+<script>
+    // ========= БАНК ВОПРОСОВ ПО ЭКОЛОГИЧЕСКОЙ БЕЗОПАСНОСТИ (4 класс) =========
+    // Все вопросы основаны на учебнике, удалён вопрос про "дерево для очистки воздуха"
+    const questionsPool = [
+        { text: "Какой значок на упаковке означает, что товар можно переработать?", options: ["Зелёный листок", "Мобиус (треугольник из стрелок)", "Эко-лист", "Череп и кости"], correct: "Мобиус (треугольник из стрелок)" },
+        { text: "Что НЕЛЬЗЯ выбрасывать в обычный мусорный контейнер?", options: ["Бумагу", "Стеклянную бутылку", "Батарейку", "Пластиковую бутылку"], correct: "Батарейку" },
+        { text: "Как правильно поступить с использованной батарейкой?", options: ["Выбросить в мусорное ведро", "Сдать в специальный пункт приёма", "Сжечь", "Закопать в землю"], correct: "Сдать в специальный пункт приёма" },
+        { text: "Что из перечисленного дольше всего разлагается в природе?", options: ["Бумага", "Яблочный огрызок", "Пластиковая бутылка", "Лист дерева"], correct: "Пластиковая бутылка" },
+        { text: "Какой вид транспорта самый экологичный?", options: ["Автомобиль", "Самолёт", "Велосипед", "Теплоход"], correct: "Велосипед" },
+        { text: "Что нельзя делать в лесу?", options: ["Собирать грибы", "Фотографировать животных", "Разжигать костёр без ямы и не убирать за собой мусор", "Слушать пение птиц"], correct: "Разжигать костёр без ямы и не убирать за собой мусор" },
+        { text: "Какое животное занесено в Красную книгу России?", options: ["Амурский тигр", "Бурый медведь", "Лось", "Заяц-русак"], correct: "Амурский тигр" },
+        { text: "Что такое «парниковый эффект»?", options: ["Загрязнение океана", "Повышение температуры из-за скопления газов", "Истончение озонового слоя", "Кислотные дожди"], correct: "Повышение температуры из-за скопления газов" },
+        { text: "Как лучше всего экономить воду дома?", options: ["Мыть посуду под сильной струёй", "Закрывать кран, когда чистишь зубы", "Принимать ванну каждый день", "Поливать огород шлангом"], correct: "Закрывать кран, когда чистишь зубы" },
+        { text: "Какой мусор можно переработать и использовать заново?", options: ["Макулатура (бумага, картон)", "Пищевые отходы", "Лампочки накаливания", "Использованные шприцы"], correct: "Макулатура (бумага, картон)" },
+        { text: "Что из перечисленного является возобновляемым источником энергии?", options: ["Нефть", "Природный газ", "Солнечный свет", "Каменный уголь"], correct: "Солнечный свет" },
+        { text: "Как называется особо охраняемая территория, где запрещена любая хозяйственная деятельность?", options: ["Национальный парк", "Заповедник", "Заказник", "Памятник природы"], correct: "Заповедник" },
+        { text: "Какое действие приносит пользу природе?", options: ["Сжигание листвы", "Раздельный сбор мусора", "Использование одноразового пластика", "Вырубка лесов"], correct: "Раздельный сбор мусора" },
+        { text: "Что делать, если ты нашёл гнездо птицы с яйцами?", options: ["Взять яйца домой", "Погладить гнездо", "Не трогать и уйти тихо", "Поставить рядом еду"], correct: "Не трогать и уйти тихо" },
+        { text: "Какая из этих проблем НЕ связана с экологией?", options: ["Загрязнение воздуха", "Исчезновение видов", "Цунами", "Кислотные дожди"], correct: "Цунами" }
+    ];
+
+    // Дополнительные вопросы без спорных тем
+    const extraEcoQuestions = [
+        { text: "Что означает знак «Зелёная точка» на упаковке?", options: ["Товар экологичный", "Упаковку можно переработать, фирма платит за утилизацию", "Товар опасен", "Не выбрасывать"], correct: "Упаковку можно переработать, фирма платит за утилизацию" },
+        { text: "Сколько лет разлагается в природе полиэтиленовый пакет?", options: ["1 год", "10 лет", "100–200 лет", "500 лет"], correct: "100–200 лет" },
+        { text: "Что из перечисленного является главной причиной загрязнения океана?", options: ["Нефтяные разливы", "Пластиковый мусор", "Сточные воды", "Все перечисленные"], correct: "Все перечисленные" }
+    ];
+
+    const fullQuestionsPool = [...questionsPool, ...extraEcoQuestions];
+    const TOTAL_QUESTIONS = 15;
+
+    // Перемешивание массива
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    // Перемешать варианты ответов для вопроса
+    function shuffleOptions(q) {
+        const mixed = shuffleArray([...q.options]);
+        return { text: q.text, options: mixed, correct: q.correct };
+    }
+
+    // Глобальные переменные
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userScore = 0;
+    let answered = false;
+    let currentQ = null;
+    let autoNextTimeout = null;
+    let mistakes = [];
+
+    let raceStartTime = null;
+    let raceTimerInterval = null;
+    let totalRaceSeconds = 0;
+
+    const mainDiv = document.getElementById('dynamicContent');
+    const progressSpan = document.getElementById('progressArea');
+    const scoreSpan = document.getElementById('scoreArea');
+    const lapTimerSpan = document.getElementById('lapTimer');
+
+    function updateLapTimer() {
+        if (raceStartTime !== null) {
+            const now = Date.now();
+            const elapsed = (now - raceStartTime) / 1000;
+            totalRaceSeconds = elapsed;
+            lapTimerSpan.innerText = `⏱️ ${elapsed.toFixed(1)} с`;
+        }
+    }
+
+    function startRaceTimer() {
+        if (raceTimerInterval) clearInterval(raceTimerInterval);
+        raceStartTime = Date.now();
+        raceTimerInterval = setInterval(() => {
+            if (raceStartTime) {
+                const elapsed = (Date.now() - raceStartTime) / 1000;
+                lapTimerSpan.innerText = `⏱️ ${elapsed.toFixed(1)} с`;
+                totalRaceSeconds = elapsed;
+            }
+        }, 100);
+    }
+
+    function stopRaceTimer() {
+        if (raceTimerInterval) {
+            clearInterval(raceTimerInterval);
+            raceTimerInterval = null;
+        }
+    }
+
+    function burstSpeed() {
+        for (let i = 0; i < 35; i++) {
+            const p = document.createElement('div');
+            p.classList.add('speed-particle');
+            p.style.left = Math.random() * window.innerWidth + 'px';
+            p.style.top = Math.random() * window.innerHeight * 0.7 + 'px';
+            p.style.width = Math.random() * 20 + 8 + 'px';
+            p.style.height = p.style.width;
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 700);
+        }
+    }
+
+    function showCelebration() {
+        const msg = document.createElement('div');
+        msg.className = 'celebration';
+        msg.innerText = '♻️ Верно! +1 очко 🌿';
+        document.body.appendChild(msg);
+        setTimeout(() => msg.remove(), 1500);
+        burstSpeed();
+    }
+
+    function errorShake() {
+        const card = document.querySelector('.quiz-body');
+        if (card) {
+            card.style.animation = 'shakeWrong 0.3s ease';
+            setTimeout(() => card.style.animation = '', 350);
+        }
+        if (!document.querySelector('#shakeAnim')) {
+            const style = document.createElement('style');
+            style.id = 'shakeAnim';
+            style.textContent = `
+                @keyframes shakeWrong {
+                    0% { transform: translateX(0); }
+                    25% { transform: translateX(-6px); background: #fff4f0; }
+                    75% { transform: translateX(6px); background: #ffe8e0; }
+                    100% { transform: translateX(0); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    }
+
+    function displayFeedback(isCorrect, correctAns, userChoice) {
+        const oldFb = document.querySelector('.feedback');
+        if (oldFb) oldFb.remove();
+        const fbDiv = document.createElement('div');
+        fbDiv.className = `feedback ${isCorrect ? 'correct-feedback' : 'wrong-feedback'}`;
+        if (isCorrect) {
+            fbDiv.innerHTML = '✅ Экологично! Ты помогаешь планете! 🌍';
+        } else {
+            fbDiv.innerHTML = `❌ Неверно. Правильный ответ: «${correctAns}». Твой ответ: «${userChoice}». Узнай больше об экологической безопасности! 📖`;
+        }
+        const optionsContainer = document.querySelector('.options');
+        if (optionsContainer) optionsContainer.insertAdjacentElement('afterend', fbDiv);
+        else document.querySelector('.quiz-body')?.appendChild(fbDiv);
+    }
+
+    function scheduleNextQuestion() {
+        if (autoNextTimeout) clearTimeout(autoNextTimeout);
+        autoNextTimeout = setTimeout(() => {
+            transitionToNext();
+        }, 900);
+    }
+
+    function transitionToNext() {
+        const currentDiv = document.querySelector('.quiz-body');
+        if (!currentDiv) return;
+        currentDiv.classList.add('page-transition-out');
+        setTimeout(() => {
+            if (currentIndex + 1 < activeQuestions.length) {
+                currentIndex++;
+                renderQuestion(true);
+            } else {
+                finishRace();
+            }
+        }, 250);
+    }
+
+    function handleAnswer(selectedVal) {
+        if (answered) return;
+        answered = true;
+        const isRight = (selectedVal === currentQ.correct);
+        if (isRight) {
+            userScore++;
+            showCelebration();
+        } else {
+            errorShake();
+            mistakes.push({
+                question: currentQ.text,
+                correctAnswer: currentQ.correct,
+                userAnswer: selectedVal
+            });
+        }
+        displayFeedback(isRight, currentQ.correct, selectedVal);
+        updateHeader();
+
+        const allOpts = document.querySelectorAll('.option');
+        allOpts.forEach(opt => {
+            opt.style.pointerEvents = 'none';
+            const radio = opt.querySelector('input');
+            if (radio) radio.disabled = true;
+        });
+        scheduleNextQuestion();
+    }
+
+    function updateHeader() {
+        if (!activeQuestions.length) return;
+        progressSpan.innerText = `Вопрос ${currentIndex+1} / ${activeQuestions.length}`;
+        scoreSpan.innerText = `⭐ ${userScore}`;
+    }
+
+    function finishRace() {
+        stopRaceTimer();
+        if (autoNextTimeout) clearTimeout(autoNextTimeout);
+        const total = activeQuestions.length;
+        const percent = Math.round((userScore / total) * 100);
+        let message = '';
+        if (percent === 100) message = '🏆 Ты настоящий эко-герой! Планета благодарит тебя! 🌎';
+        else if (percent >= 70) message = '🌱 Отличные знания! Продолжай заботиться о природе! 🌿';
+        else message = '📘 Неплохо, но повтори правила экологической безопасности. Каждый может помочь природе!';
+
+        let mistakesHtml = '';
+        if (mistakes.length === 0) {
+            mistakesHtml = '<div style="text-align:center; padding: 0.5rem;">✨ Чистая победа! Без ошибок! ✨</div>';
+        } else {
+            mistakesHtml = '<div class="mistake-list">';
+            mistakes.forEach((m, idx) => {
+                mistakesHtml += `<div class="mistake-item"><strong>${idx+1}.</strong> ${m.question}<br>  ✖ Твой ответ: ${m.userAnswer}<br>  ✔ Правильно: ${m.correctAnswer}</div>`;
+            });
+            mistakesHtml += '</div>';
+        }
+
+        const totalTime = totalRaceSeconds.toFixed(1);
+        const currentContent = document.querySelector('.quiz-body');
+        if (currentContent) {
+            currentContent.classList.add('page-transition-out');
+            setTimeout(() => {
+                mainDiv.innerHTML = `
+                    <div class="end-screen">
+                        <div class="final-message">${message}</div>
+                        <div style="font-size: 1.5rem; font-weight: bold;">Результат: ${userScore} / ${total}</div>
+                        <div style="font-size: 1.3rem; margin: 0.5rem 0; color: #1f6e4a;">🏁 Время эко-гонки: ${totalTime} секунд 🏁</div>
+                        ${mistakesHtml}
+                        <div class="screenshot-message">
+                            🌿 Сделай скриншот и делись экологическими знаниями! 📸
+                        </div>
+                        <button id="restartEndBtn" class="restart-btn">♻️ Новая эко-гонка 🌱</button>
+                    </div>
+                `;
+                document.getElementById('restartEndBtn')?.addEventListener('click', () => initNewRace());
+            }, 250);
+        } else {
+            mainDiv.innerHTML = `
+                <div class="end-screen">
+                    <div class="final-message">${message}</div>
+                    <div style="font-size: 1.5rem; font-weight: bold;">Результат: ${userScore} / ${total}</div>
+                    <div style="font-size: 1.3rem; margin: 0.5rem 0; color: #1f6e4a;">🏁 Время эко-гонки: ${totalTime} секунд 🏁</div>
+                    ${mistakesHtml}
+                    <div class="screenshot-message">
+                        🌱 Отличная работа! Сохрани результат.
+                    </div>
+                    <button id="restartEndBtn" class="restart-btn">♻️ Новая эко-гонка 🌱</button>
+                </div>
+            `;
+            document.getElementById('restartEndBtn')?.addEventListener('click', () => initNewRace());
+        }
+    }
+
+    function renderQuestion(isTransition = false) {
+        if (!activeQuestions.length) return;
+        if (currentIndex >= activeQuestions.length) {
+            finishRace();
+            return;
+        }
+        currentQ = activeQuestions[currentIndex];
+        answered = false;
+
+        let optsHtml = '';
+        currentQ.options.forEach(opt => {
+            const safe = opt.replace(/"/g, '&quot;');
+            optsHtml += `
+                <div class="option" data-val="${safe}">
+                    <input type="radio" name="ecoRace" value="${safe}" id="opt_${Math.random().toString(36)}">
+                    <label>${opt}</label>
+                </div>
+            `;
+        });
+
+        const newHtml = `
+            <div class="quiz-body" id="quizBody">
+                <div class="question">${currentQ.text}</div>
+                <div class="options" id="optionsArea">
+                    ${optsHtml}
+                </div>
+                <button id="resetRaceBtn" class="reset-btn">🔄 Заново</button>
+            </div>
+        `;
+
+        if (isTransition) {
+            const oldDiv = document.querySelector('.quiz-body');
+            if (oldDiv) oldDiv.remove();
+            mainDiv.insertAdjacentHTML('beforeend', newHtml);
+            const newBody = document.querySelector('.quiz-body');
+            newBody.classList.add('page-transition-in');
+            setTimeout(() => newBody.classList.remove('page-transition-in'), 300);
+        } else {
+            mainDiv.innerHTML = newHtml;
+        }
+
+        updateHeader();
+
+        const optDivs = document.querySelectorAll('.option');
+        optDivs.forEach(div => {
+            const radio = div.querySelector('input');
+            div.addEventListener('click', (e) => {
+                if (answered) return;
+                if (radio) {
+                    radio.checked = true;
+                    optDivs.forEach(od => od.classList.remove('selected-opt'));
+                    div.classList.add('selected-opt');
+                    handleAnswer(radio.value);
+                }
+            });
+            if (radio) {
+                radio.addEventListener('change', () => {
+                    if (answered) {
+                        radio.checked = false;
+                        return;
+                    }
+                    optDivs.forEach(od => od.classList.remove('selected-opt'));
+                    div.classList.add('selected-opt');
+                    handleAnswer(radio.value);
+                });
+            }
+        });
+
+        const resetBtn = document.getElementById('resetRaceBtn');
+        resetBtn?.addEventListener('click', () => {
+            if (confirm('Начать новую эко-гонку? Вопросы и ответы переместятся, время обнулится.')) {
+                if (autoNextTimeout) clearTimeout(autoNextTimeout);
+                stopRaceTimer();
+                initNewRace();
+            }
+        });
+    }
+
+    function initNewRace() {
+        let shuffledPool = shuffleArray([...fullQuestionsPool]);
+        let selected = shuffledPool.slice(0, TOTAL_QUESTIONS);
+        let withShuffledOptions = selected.map(q => shuffleOptions(q));
+        activeQuestions = shuffleArray(withShuffledOptions);
+        currentIndex = 0;
+        userScore = 0;
+        answered = false;
+        mistakes = [];
+        if (autoNextTimeout) clearTimeout(autoNextTimeout);
+        stopRaceTimer();
+        startRaceTimer();
+        updateHeader();
+        renderQuestion(false);
+    }
+
+    // СТАРТ ЭКО-ГОНКИ!
+    initNewRace();
+</script>
+</body>
+</html>
